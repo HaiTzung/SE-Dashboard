@@ -116,7 +116,10 @@ const ProjectOverview: React.FC<ProjectOverviewProps> = ({ projectMetrics, issue
             prev = { start: addDays(customStart, -7), end: addDays(customEnd, -7) };
         } else {
             const today = new Date();
-            const monAnchor = startOfWeek(today, { weekStartsOn: 1 });
+            // For Di-Mo weeks: if today is Monday, the current KW started last Tuesday —
+            // step the anchor back one week so addDays(mon, 1) lands on the right Tuesday.
+            let monAnchor = startOfWeek(today, { weekStartsOn: 1 });
+            if (tuOffset && today.getDay() === 1) monAnchor = addDays(monAnchor, -7);
             const prevMonAnchor = addDays(monAnchor, -7);
             const kwBounds = (monDay: Date) => ({
                 start: tuOffset ? addDays(monDay, 1) : monDay,
