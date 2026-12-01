@@ -20,7 +20,7 @@ services:
       NEXT_PUBLIC_PROJECT_NAME: ${NEXT_PUBLIC_PROJECT_NAME}
       ACCESS_PASSWORD: ${ACCESS_PASSWORD}
     networks:
-      - global-postgres-net
+      - global-net
     ports:
       - "3010:3000"
     restart: unless-stopped
@@ -32,8 +32,9 @@ services:
       - TUNNEL_TOKEN=${TUNNEL_TOKEN}
     command: tunnel --no-autoupdate run
     networks:
-      - global-postgres-net
+      - global-net
 
 networks:
-  global-postgres-net:
+  global-net:
     external: true
+    name: global-net
